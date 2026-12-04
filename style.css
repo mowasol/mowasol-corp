@@ -795,3 +795,31 @@ main,
 @media print{
   .page-trails{display:none!important}
 }
+
+
+/* ---------- Mobile / touch: avoid iOS WebKit content-process crashes ----------
+   The space redesign added (1) a page-height .page-trails SVG with CSS + SVG masks
+   and (2) dozens of SVG feGaussianBlur filters in the hero (stdDeviation up to 48).
+   On iPhone those offscreen buffers can kill the content process
+   ("このページを開けません"). Disable them on narrow and touch screens.
+   Desktop keeps the full glow. */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .page-trails{
+    display:none!important;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+  .hero-trails,
+  .hero-trails *{
+    filter:none!important;
+  }
+  .hero .scope{
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+}
+
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  /* solid white cores read as a hard disc once SVG blur is disabled */
+  .sun-disc{opacity:.18}
+}

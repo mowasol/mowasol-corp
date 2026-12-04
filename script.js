@@ -53,13 +53,15 @@ var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getF
     var box = svg.getBoundingClientRect();
     if (!box.width || !box.height) return;
     var aspect = box.width / box.height;
-    var vbH = 900;
+    // 惑星を外したので、太陽のハロー全体が見える。
+    // スマホの縦長ヒーローで拡大しすぎないよう、viewBox を広げて縮小し、右上のグローにする。
+    var vbH = 2800;
     var vbW = vbH * aspect;
-    // 太陽を画面の右寄り（約78%）に置き、左の本文・ボタンと重ねない
     var sunX = 1329.4;
-    var minX = sunX - 0.78 * vbW;
-    if (minX < 0) minX = 0;
-    svg.setAttribute('viewBox', minX.toFixed(1) + ' 0 ' + vbW.toFixed(1) + ' ' + vbH);
+    var sunY = 384.8;
+    var minX = sunX - 0.90 * vbW;
+    var minY = sunY - 0.11 * vbH;
+    svg.setAttribute('viewBox', minX.toFixed(1) + ' ' + minY.toFixed(1) + ' ' + vbW.toFixed(1) + ' ' + vbH);
   }
   apply();
   window.addEventListener('resize', apply);
