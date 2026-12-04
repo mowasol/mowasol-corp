@@ -39,3 +39,29 @@ document.querySelectorAll('[data-print]').forEach(function (b) {
   b.addEventListener('click', function (e) { e.preventDefault(); window.print(); });
 });
 var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+// 4) スマホでは、太陽フレアと惑星の縁が見える位置にヒーロー背景を合わせる
+(function () {
+  var svg = document.querySelector('.hero-trails svg');
+  if (!svg) return;
+  var mq = window.matchMedia('(max-width: 759px)');
+  function apply() {
+    if (!mq.matches) {
+      svg.setAttribute('viewBox', '0 0 1600 900');
+      return;
+    }
+    var box = svg.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    var aspect = box.width / box.height;
+    var vbH = 900;
+    var vbW = vbH * aspect;
+    // 太陽を画面の右寄り（約78%）に置き、左の本文・ボタンと重ねない
+    var sunX = 1329.4;
+    var minX = sunX - 0.78 * vbW;
+    if (minX < 0) minX = 0;
+    svg.setAttribute('viewBox', minX.toFixed(1) + ' 0 ' + vbW.toFixed(1) + ' ' + vbH);
+  }
+  apply();
+  window.addEventListener('resize', apply);
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+})();
