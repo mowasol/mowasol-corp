@@ -378,8 +378,8 @@ body.has-mbar .cta-band{
 
 /* 剣道部（会社について の下の小さな紹介ボックス） */
 .kendo{
-  display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
-  max-width:640px;margin:34px 0 0;padding:16px 20px 16px 16px;
+  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;
+  max-width:600px;margin:30px 0 0;padding:12px 18px 12px 12px;
   border:1px solid var(--line-2);border-radius:4px;background:var(--panel);
 }
 body.has-mbar .kendo{
@@ -387,15 +387,20 @@ body.has-mbar .kendo{
   background-image:linear-gradient(165deg,rgba(255,236,206,.10),rgba(255,236,206,0) 48%);
   box-shadow:inset 0 1px 0 rgba(255,236,206,.12);
 }
-.kendo-photos{display:flex;align-items:flex-end;gap:8px}
+.kendo-photos{display:flex;align-items:flex-end;gap:6px}
 .kendo-photos img{display:block;height:auto;border-radius:3px;object-fit:cover}
-.kendo-main{width:132px}
-.kendo-sub{width:92px}
+.kendo-main{width:80px}
+.kendo-sub{width:56px}
 .kendo-text h3{margin:0 0 8px;font-size:1.1rem;letter-spacing:.04em}
 .kendo-text h3::before{content:"";display:inline-block;width:18px;height:2px;margin:0 .6em .3em 0;background:var(--accent);vertical-align:middle}
 .kendo-text p{margin:0;font-size:.93rem;line-height:1.85}
 @media (max-width:599px){
-  .kendo{grid-template-columns:1fr;gap:14px;margin-top:28px;padding:14px}
-  .kendo-main{width:124px}
-  .kendo-sub{width:86px}
+  .kendo{grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:24px;padding:12px}
+  .kendo-text h3{font-size:1.02rem;margin-bottom:4px}
+  .kendo-text p{font-size:.88rem;line-height:1.75}
+  .kendo-main{width:74px}
+  .kendo-sub{width:52px}
+}
+@media (max-width:359px){
+  .kendo{grid-template-columns:1fr;gap:10px}
 }
