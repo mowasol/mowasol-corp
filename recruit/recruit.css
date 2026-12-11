@@ -404,3 +404,6 @@ body.has-mbar .kendo{
 @media (max-width:359px){
   .kendo{grid-template-columns:1fr;gap:10px}
 }
+
+/* 剣道部：文末の「います。」「ません。」が行頭に1〜2文字だけ残らないように */
+.kendo .nw{white-space:nowrap}
