@@ -306,3 +306,72 @@ body.has-mbar{padding-bottom:72px}
 @media (min-width:900px){
   .gform-embed{display:block}
 }
+
+/* ---------- 2026-12-11 採用トップ「仕事内容を知ろう」：社内での作業風景（小さめ） ---------- */
+.work-scene{max-width:480px;width:100%;margin:36px 0 0;aspect-ratio:4/3}
+@media (max-width:759px){.work-scene{max-width:340px;margin-top:28px}}
+
+/* ---------- 2026-12-11 「光が差し込む感じ」 ----------
+   採用ページ（body.has-mbar）だけに効かせる。企業サイトのページには影響しない。動きは付けない。 */
+/* 全体のトーンを少し明るく（ブランドの青はそのまま） */
+body.has-mbar{
+  --bg:#121c30;
+  --bg-2:#192742;
+  --panel:#1d2d49;
+  --line:#2d4163;
+  --line-2:#3d5377;
+}
+/* セクションの境目に、やわらかい光のにじみ */
+body.has-mbar .sec{
+  background-image:
+    radial-gradient(1100px 440px at 88% 0%,rgba(255,226,180,.15),transparent 72%),
+    linear-gradient(180deg,rgba(255,255,255,.045),transparent 28%);
+}
+body.has-mbar .sec-alt{
+  background-image:
+    radial-gradient(1100px 460px at 10% 0%,rgba(255,226,180,.16),transparent 72%),
+    linear-gradient(180deg,rgba(255,255,255,.05),transparent 30%);
+}
+body.has-mbar .page-head{
+  background:
+    radial-gradient(700px 300px at 90% 0%,rgba(90,168,232,.12),transparent 62%),
+    radial-gradient(640px 300px at 100% -10%,rgba(255,222,170,.20),transparent 68%);
+}
+/* ヒーロー：右上から差し込む、あたたかい斜めの光 */
+.fb-hero::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 95% at 100% -14%,rgba(255,230,188,.78),rgba(255,216,164,.30) 46%,transparent 76%),
+    linear-gradient(122deg,transparent 46%,rgba(255,236,204,.38) 56%,rgba(255,238,210,.14) 63%,transparent 70%),
+    linear-gradient(122deg,transparent 61%,rgba(255,236,204,.30) 69%,rgba(255,238,210,.10) 74%,transparent 80%),
+    linear-gradient(122deg,transparent 74%,rgba(255,236,204,.20) 80%,rgba(255,238,210,.06) 84%,transparent 89%);
+  mix-blend-mode:screen;
+}
+@media (max-width:759px){
+  .fb-hero::after{
+    background:
+      radial-gradient(ellipse 120% 52% at 100% -4%,rgba(255,230,188,.76),rgba(255,216,164,.30) 48%,transparent 78%),
+      linear-gradient(128deg,transparent 2%,rgba(255,236,204,.34) 11%,rgba(255,238,210,.12) 17%,transparent 25%),
+      linear-gradient(128deg,transparent 16%,rgba(255,236,204,.24) 24%,rgba(255,238,210,.08) 29%,transparent 36%),
+      linear-gradient(128deg,transparent 30%,rgba(255,236,204,.14) 36%,transparent 43%);
+  }
+}
+/* 写真を少し明るく */
+body.has-mbar .photo img,
+body.has-mbar .gallery img,
+body.has-mbar .fb-media img{filter:brightness(1.09) saturate(1.05) contrast(1.02)}
+/* ヒーロー写真だけ、もう少し明るく */
+body.has-mbar .fb-hero .fb-media img{filter:brightness(1.2) saturate(1.05) contrast(1.02)}
+/* 青い中段の見出し：明るい水色＋暗い影で、光が強くなっても読めるように */
+.fb-hero h1 em{color:#a9d8ff;text-shadow:0 1px 2px rgba(0,0,0,.75),0 2px 18px rgba(0,0,0,.6)}
+/* カードに、上からの淡い光 */
+body.has-mbar .card,
+body.has-mbar .flow li{
+  background-image:linear-gradient(165deg,rgba(255,236,206,.10),rgba(255,236,206,0) 48%);
+  box-shadow:inset 0 1px 0 rgba(255,236,206,.12);
+}
+body.has-mbar .cta-band{
+  background:
+    radial-gradient(800px 300px at 50% 0%,rgba(255,226,180,.13),transparent 70%),
+    linear-gradient(180deg,rgba(30,136,229,.12),rgba(30,136,229,.02));
+}
