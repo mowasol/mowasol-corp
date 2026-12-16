@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://mowasol.com/sitemap.xml
