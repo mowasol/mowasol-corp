@@ -407,3 +407,34 @@ body.has-mbar .kendo{
 
 /* 剣道部：文末の「います。」「ません。」が行頭に1〜2文字だけ残らないように */
 .kendo .nw{white-space:nowrap}
+
+/* ===== fix9：見出し（4-3 キャッチコピー）と新しい欄 ===== */
+.fb-hero .hero-tag{display:inline-block;margin:0 0 14px;padding:5px 12px;border:1px solid rgba(169,216,255,.55);border-radius:999px;
+  font-size:clamp(.82rem,1.6vw,.98rem);font-weight:700;letter-spacing:.04em;color:#d6ecff;background:rgba(7,12,24,.45)}
+.fb-hero h1.catch{font-size:clamp(1.55rem,6.2vw,3.1rem);line-height:1.32;letter-spacing:0}
+.fb-hero h1.catch .nw{white-space:nowrap}
+@media (max-width:599px){
+  .fb-hero h1.catch{font-size:clamp(1.45rem,6.6vw,1.8rem);line-height:1.36}
+  .fb-hero .hero-tag{margin-bottom:10px}
+}
+.welcome-note small{display:block;margin-top:6px;font-weight:400;color:var(--text-soft);font-size:.86rem}
+@media (min-width:600px) and (max-width:1023px){
+  body.has-mbar #welcome .cards.c4 .card:nth-child(5){grid-column:1 / -1}
+}
+.edu-points,.edu-points-tw{display:grid;gap:16px;margin-top:26px}
+@media (min-width:760px){.edu-points,.edu-points-tw{grid-template-columns:repeat(3,1fr)}}
+.edu-points .card h3,.edu-points-tw .card h3{font-size:1.02rem}
+.edu-close{margin-top:20px;color:var(--head);font-weight:700}
+.sports-cards .card{text-align:center;padding-top:22px;padding-bottom:22px}
+.sports-cards .card h3{margin:0;font-size:1.15rem}
+.sports-note{margin-top:20px}
+.engage-link{margin-top:18px;font-size:.92rem;color:var(--text-soft)}
+.engage-link a{text-decoration:underline;text-underline-offset:3px}
+.apply-note{margin-top:22px;color:var(--text-soft)}
+@media (min-width:1024px){ .fb-hero .fb-copy{max-width:760px} }
+.nw2{white-space:nowrap}
+@media (min-width:1024px){
+  body.has-mbar #welcome .cards.c4{grid-template-columns:repeat(6,1fr)}
+  body.has-mbar #welcome .cards.c4 .card{grid-column:span 2}
+  body.has-mbar #welcome .cards.c4 .card:nth-child(4){grid-column:2 / span 2}
+}
