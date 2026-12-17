@@ -438,3 +438,24 @@ body.has-mbar .kendo{
   body.has-mbar #welcome .cards.c4 .card{grid-column:span 2}
   body.has-mbar #welcome .cards.c4 .card:nth-child(4){grid-column:2 / span 2}
 }
+
+/* ===== fix10：働きやすさのポイント／剣道を続けたい方へ ===== */
+.comfort{padding-top:40px;padding-bottom:8px}
+.comfort-box{border:1px solid var(--line-2);border-left:4px solid var(--accent);border-radius:6px;padding:22px 26px;background:rgba(77,163,240,.06)}
+.comfort-box h2{font-size:clamp(1.25rem,3.6vw,1.6rem);font-weight:900;margin:0 0 12px}
+.comfort-list,.kendo2-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.comfort-list li,.kendo2-list li{position:relative;padding-left:1.3em;line-height:1.75}
+.comfort-list li::before,.kendo2-list li::before{content:"・";position:absolute;left:0;top:0;color:var(--accent)}
+@media (min-width:900px){
+  .comfort-list{grid-template-columns:1fr 1fr;gap:8px 32px}
+}
+@media (max-width:599px){
+  .comfort{padding-top:28px}
+  .comfort-box{padding:18px 16px}
+}
+.kendo2-list{max-width:60em}
+.kendo2-p{margin-top:16px;max-width:60em}
+.kendo2-club{margin-top:24px;max-width:60em;border:1px solid var(--line-2);border-radius:6px;padding:16px 20px}
+.kendo2-club h3{margin:0 0 6px;font-size:1.02rem}
+.kendo2-club p{margin:0}
+.req dd small{display:block;margin-top:4px}
